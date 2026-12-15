@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in the game went wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: A screenshot or clip helps. The pause screen's replays can save one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you were doing, the distance, and who you were fighting.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 157 on a Pixel 9, touch controls
+    validations:
+      required: true

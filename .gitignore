@@ -1,0 +1,12 @@
+dist/
+node_modules/
+.DS_Store
+.wrangler/
+.env*
+.claude/worktrees/
+.mise/config.local.toml
+art/raw/
+# Made with ElevenLabs, whose terms don't allow sharing them as files. Kept outside git.
+assets/audio/score/
+assets/audio/room/
+assets/audio/foley.mp3

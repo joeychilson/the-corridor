@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090c0e" />
+    <title>The Corridor / Endless Beat ’Em Up</title>
+    <meta
+      name="description"
+      content="Fight your way down an endless hallway in a single, unbroken side-scrolling brawl. Play free in your browser with keyboard and mouse or touch controls."
+    />
+    <link rel="canonical" href="https://corridorfight.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Corridor" />
+    <meta property="og:url" content="https://corridorfight.com/" />
+    <meta property="og:title" content="The Corridor / Endless Beat ’Em Up" />
+    <meta
+      property="og:description"
+      content="Fight your way down an endless hallway in a single, unbroken side-scrolling brawl."
+    />
+    <meta property="og:image" content="https://corridorfight.com/the-corridor.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The Corridor. A fighter in a red tiger jacket faces five men approaching down a neon-lit hallway."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Corridor / Endless Beat ’Em Up" />
+    <meta
+      name="twitter:description"
+      content="Fight your way down an endless hallway in a single, unbroken side-scrolling brawl."
+    />
+    <meta name="twitter:image" content="https://corridorfight.com/the-corridor.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="The Corridor. A fighter in a red tiger jacket faces five men approaching down a neon-lit hallway."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "The Corridor",
+        "url": "https://corridorfight.com/",
+        "image": "https://corridorfight.com/the-corridor.jpg",
+        "genre": "Beat ’em up",
+        "gamePlatform": "Web browser",
+        "playMode": "https://schema.org/SinglePlayer",
+        "inLanguage": "en",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <link rel="preload" as="image" href="/assets/art/keyart.webp" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg">
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+        <path d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+        <path d="m16 9 6 6m0-6-6 6" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" /></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5" /></symbol>
+      <symbol id="gamepad" viewBox="0 0 24 24">
+        <path d="M7 6h10q3 0 4 5l1 5q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-5Q4 6 7 6Z" />
+        <path d="M6 11h4M8 9v4m7-1h.25M18 10h.25" />
+      </symbol>
+      <symbol id="trophy" viewBox="0 0 24 24">
+        <path d="M7 4h10v5q0 6-5 6T7 9ZM7 6H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v5m-4 0h8" />
+      </symbol>
+      <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3.5q-6.5 7.4-6.5 11.3a6.5 6.5 0 0 0 13 0q0-3.9-6.5-11.3Z" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58l-.01-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"
+        />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+      <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+    </svg>
+    <main>
+      <canvas id="stage" aria-label="The Corridor, an endless side-scrolling street fight"></canvas>
+      <div id="shade"></div>
+      <section id="menu">
+        <div id="cover"><div id="glow"></div></div>
+        <div id="ash"></div>
+        <div class="stack">
+          <h1><img src="/assets/art/title.webp" alt="The Corridor" /></h1>
+          <button id="start" class="primary">
+            <svg viewBox="0 0 26 22">
+              <path fill="currentColor" stroke="none" d="M0 2h7l6 9-9 9h-7l9-9zm11 0h7l6 9-9 9H8l9-9z" /></svg
+            ><span>Start run</span><kbd>Enter</kbd>
+          </button>
+          <button class="controls">
+            <svg><use href="#gamepad" /></svg>Controls
+          </button>
+        </div>
+        <div class="record">
+          <svg><use href="#trophy" /></svg>Best run <b id="best">0 m</b>
+        </div>
+        <a id="source" href="https://github.com/joeychilson/the-corridor" target="_blank" rel="noopener" aria-label="Source on GitHub">
+          <svg><use href="#github" /></svg>
+        </a>
+      </section>
+      <section id="hud" hidden>
+        <img id="tiger" alt="" fetchpriority="low" hidden />
+        <div id="rival" hidden><p><span></span><strong></strong></p><img alt="" /></div>
+        <div class="vitals">
+          <div class="line"><strong id="hp"></strong><span id="max"></span></div>
+          <div class="health"><i id="damage"></i><i id="life"></i></div>
+          <div class="meter"><i id="heat"></i></div>
+          <div id="guard" hidden><i></i></div>
+          <div id="power"></div>
+        </div>
+        <div class="progress">
+          <strong id="distance"></strong><span id="district"></span>
+          <div id="boss" hidden><i></i></div>
+        </div>
+        <div id="chain" data-tier="0"></div>
+        <div id="call"></div>
+        <div id="hint"></div>
+        <div class="bag">
+          <button aria-label="Use first pocket"><kbd>1</kbd></button
+          ><button aria-label="Use second pocket"><kbd>2</kbd></button><span id="buff"></span>
+        </div>
+        <section id="route" aria-label="Checkpoint rewards" hidden>
+          <header>
+            <span id="checkpoint"></span><button id="skip">Skip reward <kbd>0</kbd></button>
+          </header>
+          <div id="doors"></div>
+        </section>
+        <div id="touch">
+          <div id="stick"><i></i></div>
+          <div id="actions"></div>
+        </div>
+      </section>
+      <section id="cinema" hidden>
+        <span id="reelTitle">Replay</span><span id="timecode"></span>
+        <input type="range" id="film" min="0" step="1" aria-label="Replay position" />
+        <button id="prev" aria-label="Previous frame">‹</button>
+        <button id="playback">Pause</button>
+        <button id="next" aria-label="Next frame">›</button>
+        <button id="clean" title="Tap the footage to restore controls">Hide UI</button>
+        <button id="export">Save clip</button>
+        <button id="rate" aria-label="Change replay speed">Auto</button>
+        <button id="back">Back <kbd>Esc</kbd></button>
+      </section>
+      <div id="tools">
+        <button id="audio" aria-label="Toggle sound (M)">
+          <svg><use href="#volume" /></svg>
+        </button>
+        <button id="full" aria-label="Toggle fullscreen">
+          <svg><use href="#expand" /></svg>
+        </button>
+        <button id="pause" aria-label="Pause (Escape)" hidden>
+          <svg><use href="#pauseIcon" /></svg>
+        </button>
+      </div>
+      <section id="break" class="modal" hidden>
+        <div>
+          <div id="record"></div>
+          <h2 id="result"></h2>
+          <div id="stats">
+            <span>Distance<strong id="meters"></strong></span>
+            <span>Knockouts<strong id="kos"></strong></span>
+            <span>Best chain<strong id="combo"></strong></span>
+            <span>Time<strong id="elapsed"></strong></span>
+          </div>
+          <div id="skills"></div>
+          <button class="primary" id="resume"></button>
+          <div id="replays" role="group" aria-labelledby="replaysLabel">
+            <div id="replaysLabel">Replays</div>
+            <div class="exchanges">
+              <button id="highlight">Best exchange</button>
+              <button id="watch" aria-keyshortcuts="R" title="Last exchange (R)">Last exchange</button>
+              <button id="fullRun">Full run</button>
+            </div>
+          </div>
+          <footer>
+            <button class="controls">
+              <svg><use href="#gamepad" /></svg>Controls
+            </button>
+            <button id="gore" aria-pressed="true"><svg><use href="#drop" /></svg>Blood <b aria-hidden="true">On</b></button>
+            <button id="quit">
+              <svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" /></svg>Title screen
+            </button>
+          </footer>
+        </div>
+      </section>
+      <section id="manual" class="modal" hidden>
+        <div>
+          <button class="close" aria-label="Close controls">
+            <svg><use href="#close" /></svg>
+          </button>
+          <h2>Controls</h2>
+          <div class="sheet">
+            <dl id="keys">
+              <dt>Move</dt><dd></dd>
+              <dt>Punch <small>hold to combo</small></dt><dd></dd>
+              <dt>Kick</dt><dd></dd>
+              <dt>Parry <small>hold to guard</small></dt><dd></dd>
+              <dt>Dash</dt><dd></dd>
+              <dt>Grab · take</dt><dd></dd>
+              <dt>Tiger rush <small>full heat</small></dt><dd></dd>
+              <dt>Pockets</dt><dd></dd>
+              <dt>Pause · mute</dt><dd></dd>
+            </dl>
+            <dl id="moves">
+              <dt>Punch, punch, kick</dt><dd>Launch</dd>
+              <dt>Punch a launched man</dt><dd>Chase</dd>
+              <dt>Back + punch</dt><dd>Switch sides</dd>
+              <dt>Back + kick</dt><dd>Catch a pursuer</dd>
+              <dt>Grab, then punch · kick</dt><dd>Throw · slam</dd>
+              <dt>Dash on the flash</dt><dd>Break a hold</dd>
+              <dt>Armed, punch · kick</dt><dd>Swing · throw</dd>
+              <dt><i style="--c: var(--red)"></i>Red flash</dt><dd>Parry</dd>
+              <dt><i style="--c: #d93bff"></i>Violet flash</dt><dd>Dash through</dd>
+              <dt><i style="--c: var(--gold)"></i>Gold lane</dt><dd>Step aside</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <div id="status" role="status" hidden></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
