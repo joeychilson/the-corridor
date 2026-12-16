@@ -13,7 +13,8 @@ color first: parry red, dash through violet, step out of a gold lane. Every fift
 of his own.
 
 It works with a keyboard and mouse, a gamepad or touch, in any browser with WebGL 2. There are no accounts, and your
-best run is saved only in your browser. The site counts visits with Cloudflare Web Analytics.
+best run is saved only in your browser. The site counts visits with Cloudflare Web Analytics, except from European time
+zones.
 
 ## Controls
 

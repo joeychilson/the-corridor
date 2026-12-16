@@ -232,5 +232,16 @@
       <div id="status" role="status" hidden></div>
     </main>
     <script type="module" src="/src/main.ts"></script>
+    <script>
+      // Cloudflare can't add its counter or filter by country here: the domain's DNS record skips its proxy.
+      // So it loads from the page, only on the live site, and not for European time zones.
+      if (location.hostname === 'corridorfight.com' && !/^(Europe|Arctic|Atlantic)\/|Nicosia|Famagusta|Ceuta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+        const counter = document.createElement('script')
+        counter.type = 'module'
+        counter.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+        counter.dataset.cfBeacon = '{"token":"d83bd986db3844efb6f52f809f0b9a05"}'
+        document.body.append(counter)
+      }
+    </script>
   </body>
 </html>
