@@ -1,9 +1,0 @@
-// corridorfight.com: the built game in dist/, served as static files with no Worker code.
-{
-  "name": "the-corridor",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
-  "routes": [{ "pattern": "corridorfight.com", "custom_domain": true }],
-  "workers_dev": false,
-  "preview_urls": false
-}

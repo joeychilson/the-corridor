@@ -1,10 +1,7 @@
 [tools]
 bun = "1.4"
 node = "26"
-"npm:wrangler" = "4"
-
-[env]
-WRANGLER_SEND_METRICS = "false"
+railway = "5"
 
 [tasks.dev]
 run = ["bun install --frozen-lockfile --silent", "bun run dev"]
@@ -19,17 +16,18 @@ run = "bun tests/balance.ts"
 run = "node tests/bench.mjs"
 
 [tasks.preview]
-description = "Serve the verified build locally with Cloudflare's asset routing"
+description = "Serve the verified build locally"
 depends = ["verify"]
-run = "wrangler dev --local --ip 127.0.0.1"
+run = "bun run preview"
 
 [tasks.release]
-description = "Publish the verified game to corridorfight.com on Cloudflare"
+description = "Publish the verified game to corridorfight.com on Railway"
 depends = ["verify"]
 run = [
   'test -z "$(git status --porcelain)" || { echo "release: commit your changes first" >&2; exit 1; }',
   'test "$(ls assets/audio/foley.mp3 assets/audio/score/*.mp3 assets/audio/room/*.mp3 | wc -l)" -eq 20 || { echo "release: music or effects missing from assets/audio" >&2; exit 1; }',
-  "wrangler deploy",
+  # Without --ci, a script's `railway up` exits 0 before the build has run, even one that fails.
+  'railway up dist --path-as-root --no-gitignore --website --project 027ccf8f-368a-4a87-bc05-e72ed16cf3ed --service the-corridor --environment production --ci --message "$(git rev-parse --short HEAD)"',
 ]
 
 [tasks.art]

@@ -13,6 +13,8 @@
 - Nano Banana 3 masked edits need an opaque base image; white in the mask is repainted. A base image read while still being written fails with HTTP 400 "Unable to process input image"; `art/build.ts` writes each shared template once before its strips run. If a 400 still appears, rerun that strip alone.
 - The music and effects (`assets/audio/score`, `room`, `foley.mp3`) are gitignored, because ElevenLabs' terms forbid sharing them as files. Git can't restore them: never run `git clean -x` here. The backup is in Google Drive.
 - The Gemini key lives in the macOS keychain (service `GEMINI_API_KEY`); `art/nb3.ts` reads it. Ask before spending past an agreed budget.
+- DNS stays on Cloudflare, where a Redirect Rule sends www.corridorfight.com to corridorfight.com. The corridorfight.com
+  record is DNS only: proxied, Cloudflare would keep old files for a year, because Railway sends `s-maxage`.
 
 ## Settled taste
 - Endless by design (the Oldboy loop): no final boss, no leaderboard.

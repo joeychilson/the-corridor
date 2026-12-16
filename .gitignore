@@ -1,7 +1,6 @@
 dist/
 node_modules/
 .DS_Store
-.wrangler/
 .env*
 .claude/worktrees/
 .mise/config.local.toml

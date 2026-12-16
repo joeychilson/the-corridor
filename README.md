@@ -38,7 +38,7 @@ Needs [mise](https://mise.jdx.dev).
 ```
 mise run dev        # play it locally, with live reload
 mise run verify     # type check, tests and build
-mise run preview    # the built game on Cloudflare's local server
+mise run preview    # the built game, served locally
 mise run balance    # bots play seeded runs, to check difficulty
 mise run bench      # frame time and texture memory (CHROMIUM=path to a Chromium binary)
 mise run release    # build and deploy to corridorfight.com
