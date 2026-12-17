@@ -106,7 +106,7 @@ kbd {
   right: -1%;
   top: -1%;
   bottom: -1%;
-  background: url(/assets/art/keyart.webp) center 47% / 100% 100% no-repeat;
+  background: url(/assets/art/keyart.webp) 60% 31% / cover no-repeat;
   transform: translate(var(--px, 0), var(--py, 0));
   transition:
     transform 0.55s ease-out,
@@ -697,10 +697,6 @@ dd kbd {
   display: none;
 }
 @media (min-aspect-ratio: 19/10) {
-  #cover {
-    background-size: 100% auto;
-    background-position: center 31%;
-  }
   .stack {
     left: 7%;
   }
@@ -709,8 +705,6 @@ dd kbd {
   #cover {
     left: -9%;
     right: -12%;
-    background-size: cover;
-    background-position: 60% center;
   }
   .stack {
     top: 52%;

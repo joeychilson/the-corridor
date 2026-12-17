@@ -214,6 +214,12 @@ function redrawStill() {
   scene.render(run, 1, 0)
   if (scene.g.streaming) frame = requestAnimationFrame(redrawStill)
 }
+// Live frames update the projection automatically. A stopped canvas would stretch its last frame.
+window.addEventListener('resize', () => {
+  if (loading || (state !== 'pause' && state !== 'dead' && !replay?.paused)) return
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(replay?.paused ? loop : redrawStill)
+})
 function enter(s: State) {
   if (!(state === 'intro' && s === 'fight') && !(s === 'intro' && state === 'menu')) resetInput()
   if (s === 'menu' || s === 'pause' || s === 'dead') sound.rest()
