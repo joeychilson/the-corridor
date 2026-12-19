@@ -3,7 +3,9 @@ node_modules/
 .DS_Store
 .env*
 .claude/worktrees/
-.mise/config.local.toml
+**/.mise/config.local.toml
+**/.mise.local.toml
+**/mise.local.toml
 art/raw/
 # Made with ElevenLabs, whose terms don't allow sharing them as files. Kept outside git.
 assets/audio/score/

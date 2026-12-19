@@ -24,7 +24,7 @@ type Mark = {
 }
 type Spray = { x: number; y: number; z: number; dir: number; size: number; uv: Region; age: number }
 
-// Blood that flies from hits and stays where it lands. Visual only: driven by sim cues.
+// Blood that flies from hits and stays where it lands. Visual only with its own RNG; never feed back into the sim.
 export class Gore {
   // A player preference shared by every view: live, replay and recovered contexts.
   static enabled = true

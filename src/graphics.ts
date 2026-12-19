@@ -482,6 +482,7 @@ export class Graphics {
     }
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
     gl.enable(gl.BLEND)
+    // Textures are premultiplied (via createImageBitmap).
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     gl.clearColor(0.02, 0.036, 0.043, 1)
     gl.uniform1i(gl.getUniformLocation(program, 'tiles'), 1)
@@ -575,7 +576,8 @@ export class Graphics {
         try {
           const response = await fetch(url, { signal: AbortSignal.timeout(8000) })
           if (!response.ok) throw Error('Artwork HTTP ' + response.status)
-          // ImageBitmap skips Chrome's synchronous re-decode at upload and ignores unpack flags.
+          // Upload as ImageBitmap, never <img>: Chrome re-decodes <img> in texImage2D (40-80 ms stall),
+          // and bitmaps ignore WebGL's unpack premultiply flag.
           img = await createImageBitmap(await response.blob(), { premultiplyAlpha: 'premultiply' })
         } catch (error) {
           if (attempt === 2) {

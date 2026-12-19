@@ -1,4 +1,5 @@
 // All profiles play the production loop with buffered controls and the same seeds.
+// 'read cues' models human reaction time; faster profiles are upper bounds.
 import { Input, Run, step, type Action } from '../src/fight'
 import { district, hash } from '../src/corridor'
 

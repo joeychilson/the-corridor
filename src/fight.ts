@@ -1,3 +1,4 @@
+// Deterministic 120 Hz fight sim; replays are input logs. Past its seed, never read time, randomness, or the DOM.
 import {
   entrances,
   type DoorSound,
@@ -501,6 +502,7 @@ export class Run {
   fork(cue: (event: Impact) => void = () => {}): Run {
     // Clone the graph in one operation: a grappler, leader or chase target must
     // still point to the same actor as its entry in foes. Never clone live callbacks.
+    // structuredClone breaks object identity for bosses, so compare bosses by name.
     const copy: Run = Object.assign(
       Object.create(Run.prototype),
       structuredClone({

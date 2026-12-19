@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Measure headless WebGL frame time and texture memory (set CHROMIUM to a Chromium binary)"
+set -euo pipefail
+
+if [[ -n ${CHROMIUM:-} && ! -x $CHROMIUM ]]; then
+  echo "bench: CHROMIUM is not executable: $CHROMIUM" >&2
+  exit 1
+fi
+
+if ! log=$(bun install --frozen-lockfile --silent 2>&1); then
+  printf '%s\n' "$log" >&2
+  exit 1
+fi
+
+exec node tests/bench.mjs "$@"

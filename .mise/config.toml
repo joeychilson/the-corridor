@@ -1,34 +1,23 @@
 [tools]
 bun = "1.4"
 node = "26"
-railway = "5"
 
 [tasks.dev]
+description = "Run locally with live reload"
 run = ["bun install --frozen-lockfile --silent", "bun run dev"]
 
-[tasks.verify]
-run = ["bun install --frozen-lockfile --silent", "bun test", "bun run build"]
-
-[tasks.balance]
-run = "bun tests/balance.ts"
-
-[tasks.bench]
-run = "node tests/bench.mjs"
+[tasks.build]
+description = "Type-check and build dist/public"
+run = ["bun install --frozen-lockfile --silent", "bun run build"]
 
 [tasks.preview]
 description = "Serve the verified build locally"
 depends = ["verify"]
 run = "bun run preview"
 
-[tasks.release]
-description = "Publish the verified game to corridorfight.com on Railway"
-depends = ["verify"]
-run = [
-  'test -z "$(git status --porcelain)" || { echo "release: commit your changes first" >&2; exit 1; }',
-  'test "$(ls assets/audio/foley.mp3 assets/audio/score/*.mp3 assets/audio/room/*.mp3 | wc -l)" -eq 20 || { echo "release: music or effects missing from assets/audio" >&2; exit 1; }',
-  # Without --ci, a script's `railway up` exits 0 before the build has run, even one that fails.
-  'railway up dist --path-as-root --no-gitignore --website --project 027ccf8f-368a-4a87-bc05-e72ed16cf3ed --service the-corridor --environment production --ci --message "$(git rev-parse --short HEAD)"',
-]
+[tasks.balance]
+description = "Run bot profiles over seeded fights to check difficulty"
+run = "bun tests/balance.ts"
 
 [tasks.art]
 description = "Generate a fighter's missing Nano Banana 3 strips (paid, cached in art/raw) and repack its atlas"

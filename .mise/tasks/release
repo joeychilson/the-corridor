@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#MISE description="Verify and publish the game to corridorfight.com on Railway"
+#MISE tools={railway="5"}
+set -euo pipefail
+
+fail() { echo "release: $*" >&2; exit 1; }
+
+[[ -z $(git status --porcelain) ]] || fail "commit your changes first: a release is a commit"
+branch=$(git branch --show-current)
+[[ $branch == main ]] || fail "release from main (currently on ${branch:-detached HEAD})"
+
+shopt -s nullglob
+audio=(assets/audio/score/*.mp3 assets/audio/room/*.mp3)
+[[ -s assets/audio/foley.mp3 ]] && audio+=(assets/audio/foley.mp3)
+shopt -u nullglob
+(( ${#audio[@]} == 20 )) || fail "expected 20 local audio files in assets/audio (found ${#audio[@]}); restore from Google Drive first"
+
+railway whoami >/dev/null 2>&1 || fail "Railway CLI isn't signed in (railway login)"
+
+mise run verify
+
+# Confirm the licensed audio made it into the built bundle before uploading.
+shopt -s nullglob
+built_mp3=(dist/public/assets/*.mp3)
+shopt -u nullglob
+(( ${#built_mp3[@]} >= 21 )) || fail "expected built audio in dist/public/assets (found ${#built_mp3[@]} mp3s)"
+
+commit=$(git rev-parse --short HEAD)
+echo "Deploying $commit to corridorfight.com on Railway..."
+# Without --ci, a script's `railway up` exits 0 before the build has run, even one that fails.
+railway up dist --path-as-root --no-gitignore --website --project 027ccf8f-368a-4a87-bc05-e72ed16cf3ed \
+  --service the-corridor --environment production --ci --message "$commit"

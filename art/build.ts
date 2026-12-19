@@ -69,6 +69,7 @@ function layout(clip: Strip) {
   return { width, height, cells, cell: width / cells, anchor: Math.round(height * 0.86), floor: Math.round(height * 0.967) }
 }
 
+// Masked edits require an opaque base image; white in the mask is repainted.
 // Strips with the same layout share a template. Each is written once, before any request reads it:
 // a half-written base fails upload with HTTP 400 "Unable to process input image".
 const templates = new Map<string, Promise<{ base: string; mask: string }>>()
@@ -223,6 +224,7 @@ async function pack(name: string, frames: Frame[]) {
     .resize(Math.ceil(W / 2), Math.ceil(H / 2))
     .webp({ quality: 90, effort: 6 })
     .toFile(`assets/fighters/${name}-n.webp`)
+  // Not concurrency-safe: parallel art/build.ts runs clobber index.json; rerun sequentially (cached) to repack.
   const index = 'assets/fighters/index.json'
   const all = existsSync(index) ? JSON.parse(readFileSync(index, 'utf8')) : {}
   all[name] = {

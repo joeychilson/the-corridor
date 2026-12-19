@@ -1,7 +1,6 @@
 # The Corridor
 
 [![CI](https://github.com/joeychilson/the-corridor/actions/workflows/ci.yml/badge.svg)](https://github.com/joeychilson/the-corridor/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An endless beat 'em up for the browser, inspired by the hallway fight in *Oldboy*. Play it at
 [corridorfight.com](https://corridorfight.com).
@@ -37,12 +36,13 @@ The Controls screen lists the moves you can chain from these.
 Needs [mise](https://mise.jdx.dev).
 
 ```
-mise run dev        # play it locally, with live reload
-mise run verify     # type check, tests and build
-mise run preview    # the built game, served locally
-mise run balance    # bots play seeded runs, to check difficulty
+mise run dev        # run locally with live reload
+mise run verify     # type-check, test, build and verify output
+mise run build      # type-check and build dist/public
+mise run preview    # serve the verified build locally
+mise run balance    # bots play seeded runs to check difficulty
 mise run bench      # frame time and texture memory (CHROMIUM=path to a Chromium binary)
-mise run release    # build and deploy to corridorfight.com
+mise run release    # verify and deploy to corridorfight.com on Railway (needs local audio)
 ```
 
 The music and recorded effects aren't in this repository, because their license doesn't allow sharing them as files. A
